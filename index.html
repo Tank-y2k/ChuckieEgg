@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101315" />
+    <title>Chuckie Egg — A Barnyard Arcade</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div class="brand" aria-label="Chuckie Egg">
+          <span class="brand-chuckie">CHUCKIE</span><span class="brand-egg">EGG</span>
+        </div>
+        <div class="top-actions">
+          <button id="soundBtn" class="icon-button" aria-label="Toggle sound" aria-pressed="true">♪</button>
+          <button id="helpBtn" class="help-button">HOW TO PLAY</button>
+        </div>
+      </header>
+
+      <section class="game-card">
+        <div class="scoreboard" aria-label="Game status">
+          <div class="stat"><span>SCORE</span><strong id="score">000000</strong></div>
+          <div class="stat stat-center"><span>HIGH SCORE</span><strong id="highScore">024500</strong></div>
+          <div class="stat stat-right"><span>LEVEL</span><strong id="level">01</strong></div>
+          <div class="lives" aria-label="Lives" id="lives"></div>
+        </div>
+
+        <div class="screen-wrap">
+          <canvas id="game" width="960" height="560" aria-label="Chuckie Egg game area"></canvas>
+          <div class="scanlines"></div>
+          <div class="overlay" id="startOverlay">
+            <div class="egg-mark">●</div>
+            <p class="eyebrow">A BARNYARD ARCADE</p>
+            <h1>READY,<br><em>HEN-HOUSE HERO?</em></h1>
+            <p class="intro">Collect every egg. Dodge the hens.<br>Climb your way to glory.</p>
+            <button id="startBtn" class="start-button">START GAME <span>→</span></button>
+            <p class="key-hint"><kbd>SPACE</kbd> TO START</p>
+          </div>
+          <div class="overlay hidden" id="messageOverlay">
+            <p class="eyebrow" id="messageKicker">GAME OVER</p>
+            <h2 id="messageTitle">THE HENS WIN<br><em>THIS ROUND</em></h2>
+            <p class="intro" id="messageText">Dust yourself off and have another go.</p>
+            <button id="restartBtn" class="start-button">PLAY AGAIN <span>↻</span></button>
+          </div>
+        </div>
+
+        <footer class="controls">
+          <div class="control-copy"><span>MOVE</span><div><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></div></div>
+          <div class="divider"></div>
+          <div class="control-copy"><span>CLIMB</span><div><kbd>↑</kbd><kbd>↓</kbd> or <kbd>W</kbd><kbd>S</kbd></div></div>
+          <div class="divider"></div>
+          <div class="control-copy"><span>JUMP</span><div><kbd>SPACE</kbd></div></div>
+          <div class="tip">TIP: GRAIN IS WORTH <b>100 PTS</b></div>
+        </footer>
+      </section>
+      <p class="footer-note">AN ARCADE CLASSIC, REHATCHED <span>•</span> 1983 / 2026</p>
+    </main>
+
+    <dialog id="helpDialog">
+      <button id="closeHelp" class="dialog-close" aria-label="Close">×</button>
+      <p class="eyebrow">FIELD MANUAL</p>
+      <h2>HOW TO <em>PLAY</em></h2>
+      <div class="help-grid">
+        <div><b>01</b><h3>Collect</h3><p>Gather every egg and seed pile to clear the level.</p></div>
+        <div><b>02</b><h3>Climb</h3><p>Use ladders to move between the barn's platforms.</p></div>
+        <div><b>03</b><h3>Survive</h3><p>Jump over hens. Three bumps and your run is over.</p></div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/game.js"></script>
+  </body>
+</html>
